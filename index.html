@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trần Văn Đảo - Front-End Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 25%, #16213e 50%, #0f3460 75%, #0a0a0a 100%);
+            overflow-x: hidden;
+        }
+        
+        .orbitron {
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: radial-gradient(circle, #ff6ec7, #7c3aed);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+        }
+        
+        .glow {
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+        
+        .glow-text {
+            text-shadow: 0 2px 8px rgba(124, 58, 237, 0.5);
+        }
+        
+        .tech-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .tech-icon:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tech-box {
+            transition: all 0.3s ease;
+        }
+        
+        .tech-icon:hover .tech-box {
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.4);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .project-card {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(255, 110, 199, 0.1));
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(124, 58, 237, 0.2);
+            border-color: rgba(255, 110, 199, 0.5);
+        }
+        
+        .timeline-dot {
+            background: linear-gradient(135deg, #ff6ec7, #7c3aed);
+            box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
+        }
+        
+        .music-visualizer {
+            display: flex;
+            align-items: end;
+            gap: 2px;
+            height: 40px;
+        }
+        
+        .bar {
+            width: 4px;
+            background: linear-gradient(to top, #7c3aed, #ff6ec7);
+            border-radius: 2px;
+            animation: visualize 1s ease-in-out infinite;
+        }
+        
+        .bar:nth-child(1) { animation-delay: 0s; }
+        .bar:nth-child(2) { animation-delay: 0.1s; }
+        .bar:nth-child(3) { animation-delay: 0.2s; }
+        .bar:nth-child(4) { animation-delay: 0.3s; }
+        .bar:nth-child(5) { animation-delay: 0.4s; }
+        
+        @keyframes visualize {
+            0%, 100% { height: 10px; }
+            50% { height: 40px; }
+        }
+        
+        .universe-viewer {
+            background: radial-gradient(circle at center, #1a0a2e 0%, #0a0a0a 70%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            animation: gentle-float 4s ease-in-out infinite;
+        }
+        
+        .planet-1 {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #ff6ec7, #7c3aed);
+            top: 20%;
+            left: 30%;
+            animation-delay: 0s;
+        }
+        
+        .planet-2 {
+            width: 15px;
+            height: 15px;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            top: 60%;
+            right: 20%;
+            animation-delay: 1s;
+        }
+        
+        .planet-3 {
+            width: 25px;
+            height: 25px;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 2s;
+        }
+        
+        @keyframes gentle-float {
+            0%, 100% { transform: translateY(0px); opacity: 0.8; }
+            50% { transform: translateY(-10px); opacity: 1; }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(124, 58, 237, 0.4);
+        }
+        
+        .avatar-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .glow-avatar {
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
+            animation: gentle-bounce 3s ease-in-out infinite;
+        }
+        
+        .avatar-ring {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px solid rgba(124, 58, 237, 0.2);
+            border-radius: 50%;
+        }
+        
+        .avatar-ring-2 {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border: 1px solid rgba(255, 110, 199, 0.1);
+            border-radius: 50%;
+        }
+        
+        @keyframes gentle-bounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Particle Background -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black bg-opacity-30 backdrop-blur-md border-b border-purple-500 border-opacity-30">
+        <div class="container mx-auto px-4 sm:px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="orbitron text-lg sm:text-xl font-bold glow-text">Trần Văn Đảo</div>
+                
+                <!-- Mobile menu button -->
+                <button class="md:hidden w-8 h-8 flex flex-col justify-center items-center space-y-1" id="mobile-menu-btn">
+                    <span class="w-6 h-0.5 bg-white transition-all"></span>
+                    <span class="w-6 h-0.5 bg-white transition-all"></span>
+                    <span class="w-6 h-0.5 bg-white transition-all"></span>
+                </button>
+                
+                <!-- Desktop menu -->
+                <div class="hidden md:flex space-x-6 lg:space-x-8">
+                    <a href="#hero" class="hover:text-pink-400 transition-colors text-sm lg:text-base">Home</a>
+                    <a href="#tech" class="hover:text-pink-400 transition-colors text-sm lg:text-base">Tech Stack</a>
+                    <a href="#projects" class="hover:text-pink-400 transition-colors text-sm lg:text-base">Projects</a>
+                    <a href="#experience" class="hover:text-pink-400 transition-colors text-sm lg:text-base">Experience</a>
+                    <a href="#entertainment" class="hover:text-pink-400 transition-colors text-sm lg:text-base">Fun Zone</a>
+                </div>
+            </div>
+            
+            <!-- Mobile menu -->
+            <div class="md:hidden mt-4 pb-4 hidden" id="mobile-menu">
+                <div class="flex flex-col space-y-3">
+                    <a href="#hero" class="hover:text-pink-400 transition-colors py-2 border-b border-purple-500 border-opacity-30">Home</a>
+                    <a href="#tech" class="hover:text-pink-400 transition-colors py-2 border-b border-purple-500 border-opacity-30">Tech Stack</a>
+                    <a href="#projects" class="hover:text-pink-400 transition-colors py-2 border-b border-purple-500 border-opacity-30">Projects</a>
+                    <a href="#experience" class="hover:text-pink-400 transition-colors py-2 border-b border-purple-500 border-opacity-30">Experience</a>
+                    <a href="#entertainment" class="hover:text-pink-400 transition-colors py-2">Fun Zone</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center relative px-4 sm:px-6">
+        <div class="text-center z-10 fade-in max-w-4xl mx-auto">
+            <!-- Avatar -->
+            <div class="avatar-container mb-6 sm:mb-8 relative">
+                <div class="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 mx-auto rounded-full overflow-hidden glow-avatar relative">
+                    <img src="https://cellphones.com.vn/sforum/wp-content/uploads/2024/02/avatar-anh-meo-cute-5.jpg" alt="Trần Văn Đảo Avatar" class="w-full h-full object-cover">
+                </div>
+                <div class="avatar-ring"></div>
+                <div class="avatar-ring-2"></div>
+            </div>
+            
+            <h1 class="orbitron text-4xl sm:text-6xl md:text-8xl font-black mb-4 sm:mb-6 glow-text leading-tight">Trần Văn Đảo</h1>
+            <h2 class="text-lg sm:text-2xl md:text-3xl mb-4 text-pink-300 px-2">Front-End Developer – Dreamy Code Crafter</h2>
+            <p class="text-base sm:text-lg md:text-xl text-purple-200 max-w-2xl mx-auto mb-6 sm:mb-8 px-4 leading-relaxed">
+                Weaving digital magic through code, creating experiences that transcend the ordinary and touch the cosmic realm of imagination.
+            </p>
+            <button class="glow bg-gradient-to-r from-purple-600 to-pink-600 px-6 sm:px-8 py-3 sm:py-4 rounded-full orbitron font-semibold hover:from-purple-500 hover:to-pink-500 transition-all transform hover:scale-105 text-sm sm:text-base">
+                Explore My Universe
+            </button>
+        </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section id="tech" class="py-12 sm:py-16 lg:py-20 relative">
+        <div class="container mx-auto px-4 sm:px-6">
+            <h2 class="orbitron text-2xl sm:text-3xl lg:text-4xl font-bold text-center mb-8 sm:mb-12 lg:mb-16 glow-text">Tech Stack</h2>
+            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-4 lg:gap-6 max-w-6xl mx-auto">
+                <div class="tech-icon flex flex-col items-center group">
+                    <div class="tech-box w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-orange-500 to-red-600 rounded-lg flex items-center justify-center mb-2 border border-orange-400 border-opacity-20">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs font-medium text-orange-300 opacity-70 group-hover:opacity-100 transition-opacity">HTML5</span>
+                </div>
+                <div class="tech-icon flex flex-col items-center group">
+                    <div class="tech-box w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-blue-500 to-blue-700 rounded-lg flex items-center justify-center mb-2 border border-blue-400 border-opacity-20">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs font-medium text-blue-300 opacity-70 group-hover:opacity-100 transition-opacity">CSS3</span>
+                </div>
+                <div class="tech-icon flex flex-col items-center group">
+                    <div class="tech-box w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center mb-2 border border-yellow-400 border-opacity-20">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-black" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs font-medium text-yellow-300 opacity-70 group-hover:opacity-100 transition-opacity">JavaScript</span>
+                </div>
+                <div class="tech-icon flex flex-col items-center group">
+                    <div class="tech-box w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-lg flex items-center justify-center mb-2 border border-cyan-400 border-opacity-20">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.36-.034-.47 0-.92.014-1.36.034.44-.572.895-1.096 1.36-1.564zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.36.034.47 0 .92-.014 1.36-.034-.44.572-.895 1.095-1.36 1.56-.465-.467-.92-.992-1.36-1.56z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs font-medium text-cyan-300 opacity-70 group-hover:opacity-100 transition-opacity">React</span>
+                </div>
+                <div class="tech-icon flex flex-col items-center group">
+                    <div class="tech-box w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-teal-400 to-cyan-600 rounded-lg flex items-center justify-center mb-2 border border-teal-400 border-opacity-20">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs font-medium text-teal-300 opacity-70 group-hover:opacity-100 transition-opacity">Tailwind</span>
+                </div>
+                <div class="tech-icon flex flex-col items-center group">
+                    <div class="tech-box w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-purple-500 to-pink-600 rounded-lg flex items-center justify-center mb-2 border border-purple-400 border-opacity-20">
+                        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs font-medium text-purple-300 opacity-70 group-hover:opacity-100 transition-opacity">Git</span>
+                </div>
+                <!-- Placeholder slots for future technologies -->
+                <div class="tech-icon flex flex-col items-center group opacity-30">
+                    <div class="tech-box w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-gray-600 to-gray-700 rounded-lg flex items-center justify-center mb-2 border border-gray-500 border-opacity-20">
+                        <span class="text-lg text-gray-400">+</span>
+                    </div>
+                    <span class="text-xs font-medium text-gray-400">More</span>
+                </div>
+                <div class="tech-icon flex flex-col items-center group opacity-20">
+                    <div class="tech-box w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-gray-600 to-gray-700 rounded-lg flex items-center justify-center mb-2 border border-gray-500 border-opacity-20">
+                        <span class="text-lg text-gray-400">+</span>
+                    </div>
+                    <span class="text-xs font-medium text-gray-400">Soon</span>
+                </div>
+                <div class="tech-icon flex flex-col items-center group opacity-10">
+                    <div class="tech-box w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-gray-600 to-gray-700 rounded-lg flex items-center justify-center mb-2 border border-gray-500 border-opacity-20">
+                        <span class="text-lg text-gray-400">+</span>
+                    </div>
+                    <span class="text-xs font-medium text-gray-400">Coming</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section id="projects" class="py-12 sm:py-16 lg:py-20 relative">
+        <div class="container mx-auto px-4 sm:px-6">
+            <h2 class="orbitron text-2xl sm:text-3xl lg:text-4xl font-bold text-center mb-8 sm:mb-12 lg:mb-16 glow-text">Stellar Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <div class="project-card rounded-xl p-4 sm:p-6 backdrop-blur-sm">
+                    <div class="h-40 sm:h-48 bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg mb-4 flex items-center justify-center">
+                        <span class="text-3xl sm:text-4xl">🌟</span>
+                    </div>
+                    <h3 class="orbitron text-lg sm:text-xl font-bold mb-2">Cosmic Dashboard</h3>
+                    <p class="text-purple-200 mb-3 text-sm sm:text-base">A mystical admin dashboard with animated charts and ethereal UI components.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-orange-500 bg-opacity-20 text-orange-300 rounded-md text-xs border border-orange-500 border-opacity-30">React</span>
+                        <span class="px-2 py-1 bg-blue-500 bg-opacity-20 text-blue-300 rounded-md text-xs border border-blue-500 border-opacity-30">TypeScript</span>
+                        <span class="px-2 py-1 bg-teal-500 bg-opacity-20 text-teal-300 rounded-md text-xs border border-teal-500 border-opacity-30">Tailwind</span>
+                        <span class="px-2 py-1 bg-purple-500 bg-opacity-20 text-purple-300 rounded-md text-xs border border-purple-500 border-opacity-30">Chart.js</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2 sm:gap-3">
+                        <button class="bg-purple-600 hover:bg-purple-500 px-4 py-2 rounded-lg transition-colors text-sm sm:text-base">View Live</button>
+                        <button class="border border-purple-500 hover:bg-purple-500 px-4 py-2 rounded-lg transition-colors text-sm sm:text-base">GitHub</button>
+                    </div>
+                </div>
+                <div class="project-card rounded-xl p-4 sm:p-6 backdrop-blur-sm">
+                    <div class="h-40 sm:h-48 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg mb-4 flex items-center justify-center">
+                        <span class="text-3xl sm:text-4xl">🎵</span>
+                    </div>
+                    <h3 class="orbitron text-lg sm:text-xl font-bold mb-2">Nebula Music Player</h3>
+                    <p class="text-purple-200 mb-3 text-sm sm:text-base">An immersive music player with cosmic visualizations and dreamy effects.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-yellow-500 bg-opacity-20 text-yellow-300 rounded-md text-xs border border-yellow-500 border-opacity-30">JavaScript</span>
+                        <span class="px-2 py-1 bg-blue-500 bg-opacity-20 text-blue-300 rounded-md text-xs border border-blue-500 border-opacity-30">CSS3</span>
+                        <span class="px-2 py-1 bg-green-500 bg-opacity-20 text-green-300 rounded-md text-xs border border-green-500 border-opacity-30">Web Audio API</span>
+                        <span class="px-2 py-1 bg-pink-500 bg-opacity-20 text-pink-300 rounded-md text-xs border border-pink-500 border-opacity-30">Canvas</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2 sm:gap-3">
+                        <button class="bg-purple-600 hover:bg-purple-500 px-4 py-2 rounded-lg transition-colors text-sm sm:text-base">View Live</button>
+                        <button class="border border-purple-500 hover:bg-purple-500 px-4 py-2 rounded-lg transition-colors text-sm sm:text-base">GitHub</button>
+                    </div>
+                </div>
+                <div class="project-card rounded-xl p-4 sm:p-6 backdrop-blur-sm md:col-span-2 lg:col-span-1">
+                    <div class="h-40 sm:h-48 bg-gradient-to-br from-pink-500 to-purple-600 rounded-lg mb-4 flex items-center justify-center">
+                        <span class="text-3xl sm:text-4xl">🚀</span>
+                    </div>
+                    <h3 class="orbitron text-lg sm:text-xl font-bold mb-2">Galaxy Explorer</h3>
+                    <p class="text-purple-200 mb-3 text-sm sm:text-base">Interactive 3D space exploration app with realistic physics and animations.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-cyan-500 bg-opacity-20 text-cyan-300 rounded-md text-xs border border-cyan-500 border-opacity-30">React</span>
+                        <span class="px-2 py-1 bg-red-500 bg-opacity-20 text-red-300 rounded-md text-xs border border-red-500 border-opacity-30">Three.js</span>
+                        <span class="px-2 py-1 bg-indigo-500 bg-opacity-20 text-indigo-300 rounded-md text-xs border border-indigo-500 border-opacity-30">WebGL</span>
+                        <span class="px-2 py-1 bg-emerald-500 bg-opacity-20 text-emerald-300 rounded-md text-xs border border-emerald-500 border-opacity-30">GSAP</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2 sm:gap-3">
+                        <button class="bg-purple-600 hover:bg-purple-500 px-4 py-2 rounded-lg transition-colors text-sm sm:text-base">View Live</button>
+                        <button class="border border-purple-500 hover:bg-purple-500 px-4 py-2 rounded-lg transition-colors text-sm sm:text-base">GitHub</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="py-12 sm:py-16 lg:py-20 relative">
+        <div class="container mx-auto px-4 sm:px-6">
+            <h2 class="orbitron text-2xl sm:text-3xl lg:text-4xl font-bold text-center mb-8 sm:mb-12 lg:mb-16 glow-text">Experience</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="relative">
+                    <!-- Desktop timeline line -->
+                    <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-purple-500 to-pink-500"></div>
+                    <!-- Mobile timeline line -->
+                    <div class="md:hidden absolute left-6 top-0 h-full w-1 bg-gradient-to-b from-purple-500 to-pink-500"></div>
+                    
+                    <div class="mb-8 sm:mb-12 flex items-start md:items-center">
+                        <div class="flex-1 md:text-right md:pr-8">
+                            <div class="ml-16 md:ml-0">
+                                <h3 class="orbitron text-lg sm:text-xl font-bold">2024</h3>
+                                <h4 class="text-pink-300 font-semibold text-sm sm:text-base">Frontend Developer Intern</h4>
+                                <p class="text-purple-200 text-sm sm:text-base">Started my cosmic journey in web development, learning the fundamentals of creating magical user experiences.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-dot w-4 h-4 sm:w-6 sm:h-6 rounded-full relative z-10 absolute left-4 md:relative md:left-0"></div>
+                        <div class="flex-1 md:pl-8 hidden md:block"></div>
+                    </div>
+                    
+                    <div class="mb-8 sm:mb-12 flex items-start md:items-center">
+                        <div class="flex-1 md:pr-8 hidden md:block"></div>
+                        <div class="timeline-dot w-4 h-4 sm:w-6 sm:h-6 rounded-full relative z-10 absolute left-4 md:relative md:left-0"></div>
+                        <div class="flex-1 md:text-left md:pl-8">
+                            <div class="ml-16 md:ml-0">
+                                <h3 class="orbitron text-lg sm:text-xl font-bold">2023</h3>
+                                <h4 class="text-pink-300 font-semibold text-sm sm:text-base">Computer Science Student</h4>
+                                <p class="text-purple-200 text-sm sm:text-base">Mastered the art of algorithms and data structures while dreaming of creating beautiful interfaces.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8 sm:mb-12 flex items-start md:items-center">
+                        <div class="flex-1 md:text-right md:pr-8">
+                            <div class="ml-16 md:ml-0">
+                                <h3 class="orbitron text-lg sm:text-xl font-bold">2022</h3>
+                                <h4 class="text-pink-300 font-semibold text-sm sm:text-base">First Line of Code</h4>
+                                <p class="text-purple-200 text-sm sm:text-base">Wrote my first "Hello, Universe!" and fell in love with the magic of programming.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-dot w-4 h-4 sm:w-6 sm:h-6 rounded-full relative z-10 absolute left-4 md:relative md:left-0"></div>
+                        <div class="flex-1 md:pl-8 hidden md:block"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Entertainment Tools -->
+    <section id="entertainment" class="py-12 sm:py-16 lg:py-20 relative">
+        <div class="container mx-auto px-4 sm:px-6">
+            <h2 class="orbitron text-2xl sm:text-3xl lg:text-4xl font-bold text-center mb-8 sm:mb-12 lg:mb-16 glow-text">Cosmic Entertainment</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Music Player Demo -->
+                <div class="project-card rounded-xl p-4 sm:p-6 lg:p-8 backdrop-blur-sm relative">
+                    <!-- Demo Badge -->
+                    <div class="absolute top-4 right-4 bg-yellow-500 bg-opacity-20 text-yellow-300 px-3 py-1 rounded-full text-xs font-semibold border border-yellow-500 border-opacity-30">
+                        DEMO
+                    </div>
+                    <h3 class="orbitron text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-center">Nebula Music Player</h3>
+                    <div class="bg-black bg-opacity-50 rounded-lg p-4 sm:p-6 mb-4 sm:mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-pink-300 text-sm sm:text-base">🎵 Cosmic Dreams</span>
+                            <span class="text-purple-300 text-sm sm:text-base">3:42</span>
+                        </div>
+                        <div class="music-visualizer justify-center mb-4">
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                        </div>
+                        <div class="flex justify-center space-x-3 sm:space-x-4">
+                            <button class="w-10 h-10 sm:w-12 sm:h-12 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-500 transition-colors text-sm sm:text-base opacity-50 cursor-not-allowed">⏮</button>
+                            <button class="w-10 h-10 sm:w-12 sm:h-12 bg-pink-600 rounded-full flex items-center justify-center hover:bg-pink-500 transition-colors text-sm sm:text-base opacity-50 cursor-not-allowed">▶</button>
+                            <button class="w-10 h-10 sm:w-12 sm:h-12 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-500 transition-colors text-sm sm:text-base opacity-50 cursor-not-allowed">⏭</button>
+                        </div>
+                        <p class="text-center text-purple-300 text-xs mt-3 opacity-70">Demo interface - buttons are non-functional</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-purple-200 text-sm mb-4">Experience the full interactive music player with real audio controls, playlist management, and cosmic visualizations.</p>
+                        <a href="https://spotify.com" target="_blank" class="inline-block bg-gradient-to-r from-green-600 to-green-500 hover:from-green-500 hover:to-green-400 px-6 py-3 rounded-lg transition-all transform hover:scale-105 text-sm sm:text-base font-semibold">
+                            🎵 Try on Spotify
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Universe Viewer Demo -->
+                <div class="project-card rounded-xl p-4 sm:p-6 lg:p-8 backdrop-blur-sm relative">
+                    <!-- Demo Badge -->
+                    <div class="absolute top-4 right-4 bg-yellow-500 bg-opacity-20 text-yellow-300 px-3 py-1 rounded-full text-xs font-semibold border border-yellow-500 border-opacity-30">
+                        DEMO
+                    </div>
+                    <h3 class="orbitron text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-center">Universe Viewer</h3>
+                    <div class="universe-viewer h-48 sm:h-56 lg:h-64 rounded-lg relative">
+                        <div class="planet planet-1"></div>
+                        <div class="planet planet-2"></div>
+                        <div class="planet planet-3"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-3xl sm:text-4xl mb-2">🌌</div>
+                                <p class="text-purple-300 text-sm sm:text-base">Static demo preview</p>
+                                <p class="text-purple-400 text-xs mt-1 opacity-70">Interactive features available in full version</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <p class="text-purple-200 text-sm mb-4">Explore the cosmos with real-time 3D rendering, interactive planet controls, and immersive space navigation.</p>
+                        <a href="https://stellarium-web.org" target="_blank" class="inline-block bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 px-6 py-3 rounded-lg transition-all transform hover:scale-105 text-sm sm:text-base font-semibold">
+                            🚀 Explore Universe
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Gaming Zone Demo -->
+                <div class="project-card rounded-xl p-4 sm:p-6 lg:p-8 backdrop-blur-sm relative lg:col-span-2">
+                    <!-- Demo Badge -->
+                    <div class="absolute top-4 right-4 bg-yellow-500 bg-opacity-20 text-yellow-300 px-3 py-1 rounded-full text-xs font-semibold border border-yellow-500 border-opacity-30">
+                        DEMO
+                    </div>
+                    <h3 class="orbitron text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-center">Cosmic Gaming Zone</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div class="bg-black bg-opacity-50 rounded-lg p-4 text-center">
+                            <div class="text-3xl mb-2">🎮</div>
+                            <h4 class="font-semibold text-pink-300 mb-2">Space Invaders</h4>
+                            <p class="text-purple-300 text-sm opacity-70">Classic arcade action</p>
+                        </div>
+                        <div class="bg-black bg-opacity-50 rounded-lg p-4 text-center">
+                            <div class="text-3xl mb-2">🧩</div>
+                            <h4 class="font-semibold text-cyan-300 mb-2">Cosmic Puzzle</h4>
+                            <p class="text-purple-300 text-sm opacity-70">Mind-bending challenges</p>
+                        </div>
+                        <div class="bg-black bg-opacity-50 rounded-lg p-4 text-center">
+                            <div class="text-3xl mb-2">🏆</div>
+                            <h4 class="font-semibold text-yellow-300 mb-2">Leaderboard</h4>
+                            <p class="text-purple-300 text-sm opacity-70">Compete globally</p>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-purple-200 text-sm mb-4">Dive into a collection of space-themed games with stunning graphics, challenging gameplay, and cosmic adventures.</p>
+                        <div class="flex flex-col sm:flex-row justify-center gap-3">
+                            <a href="https://itch.io" target="_blank" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 px-6 py-3 rounded-lg transition-all transform hover:scale-105 text-sm sm:text-base font-semibold">
+                                🎮 Play Games
+                            </a>
+                            <a href="https://github.com" target="_blank" class="border border-purple-500 hover:bg-purple-500 px-6 py-3 rounded-lg transition-colors text-sm sm:text-base font-semibold">
+                                📱 Mobile Games
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 sm:py-16 border-t border-purple-500 border-opacity-30 relative">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="text-center">
+                <h3 class="orbitron text-xl sm:text-2xl font-bold mb-6 sm:mb-8 glow-text">Connect Across the Cosmos</h3>
+                
+                <!-- Social Icons -->
+                <div class="flex justify-center items-center space-x-6 sm:space-x-8 mb-8 sm:mb-10">
+                    <!-- Email -->
+                    <a href="mailto:tranvandao@example.com" class="group relative">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-red-500 to-pink-600 rounded-2xl flex items-center justify-center transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-lg group-hover:shadow-xl">
+                            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                        </div>
+                        <span class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-xs text-purple-300 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Email</span>
+                    </a>
+                    
+                    <!-- LinkedIn -->
+                    <a href="https://linkedin.com/in/tranvandao" target="_blank" class="group relative">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl flex items-center justify-center transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-lg group-hover:shadow-xl">
+                            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </div>
+                        <span class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-xs text-purple-300 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">LinkedIn</span>
+                    </a>
+                    
+                    <!-- GitHub -->
+                    <a href="https://github.com/tranvandao" target="_blank" class="group relative">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-gray-700 to-gray-900 rounded-2xl flex items-center justify-center transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-lg group-hover:shadow-xl">
+                            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                        </div>
+                        <span class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-xs text-purple-300 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">GitHub</span>
+                    </a>
+                    
+                    <!-- Twitter -->
+                    <a href="https://twitter.com/tranvandao" target="_blank" class="group relative">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-sky-400 to-blue-500 rounded-2xl flex items-center justify-center transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-lg group-hover:shadow-xl">
+                            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </div>
+                        <span class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-xs text-purple-300 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Twitter</span>
+                    </a>
+                    
+                    <!-- Instagram -->
+                    <a href="https://instagram.com/tranvandao" target="_blank" class="group relative">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-pink-500 via-red-500 to-yellow-500 rounded-2xl flex items-center justify-center transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 shadow-lg group-hover:shadow-xl">
+                            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </div>
+                        <span class="absolute -bottom-8 left-1/2 transform -translate-x-1/2 text-xs text-purple-300 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Instagram</span>
+                    </a>
+                </div>
+                
+                <!-- Divider -->
+                <div class="w-24 h-px bg-gradient-to-r from-transparent via-purple-500 to-transparent mx-auto mb-6"></div>
+                
+                <!-- Copyright -->
+                <div class="space-y-2">
+                    <p class="text-purple-300 text-sm sm:text-base font-medium">© 2025 Trần Văn Đảo</p>
+                    <p class="text-purple-400 text-xs sm:text-sm opacity-80">Power with AI✨</p>
+                </div>
+                
+                <!-- Floating elements -->
+                <div class="absolute top-8 left-8 w-2 h-2 bg-pink-500 rounded-full opacity-30 animate-pulse"></div>
+                <div class="absolute top-16 right-12 w-1 h-1 bg-purple-400 rounded-full opacity-40 animate-pulse" style="animation-delay: 1s;"></div>
+                <div class="absolute bottom-12 left-16 w-1.5 h-1.5 bg-cyan-400 rounded-full opacity-25 animate-pulse" style="animation-delay: 2s;"></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top w-12 h-12 bg-gradient-to-br from-purple-600 to-pink-600 rounded-full flex items-center justify-center glow" onclick="scrollToTop()">
+        ↑
+    </button>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Smooth scroll to top
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0.2s';
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Demo sections - no interactive functionality
+        // Entertainment section displays static demos only
+
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        let isMenuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                // Animate hamburger to X
+                const spans = mobileMenuBtn.querySelectorAll('span');
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+            } else {
+                mobileMenu.classList.add('hidden');
+                // Animate X back to hamburger
+                const spans = mobileMenuBtn.querySelectorAll('span');
+                spans[0].style.transform = '';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = '';
+            }
+        });
+
+        // Close mobile menu when clicking on links
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.add('hidden');
+                const spans = mobileMenuBtn.querySelectorAll('span');
+                spans[0].style.transform = '';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = '';
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            
+            // Observe elements for animations
+            const elementsToAnimate = document.querySelectorAll('section > div');
+            elementsToAnimate.forEach(el => observer.observe(el));
+            
+            // Show back to top button on scroll
+            window.addEventListener('scroll', () => {
+                const backToTop = document.querySelector('.back-to-top');
+                if (window.scrollY > 300) {
+                    backToTop.style.opacity = '1';
+                    backToTop.style.pointerEvents = 'auto';
+                } else {
+                    backToTop.style.opacity = '0';
+                    backToTop.style.pointerEvents = 'none';
+                }
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96de579537d48bc9',t:'MTc1NDk4NDYxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
